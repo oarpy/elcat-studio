@@ -1,0 +1,273 @@
+/* Elcat Studio in the style of Mixtap3's Settings window.
+ *
+ * Colours come from theme.rs, which prepends @define-color lines for
+ * @bg, @fg, @accent and @complementary (Mixtap3's active scheme when
+ * present, otherwise its dark background with the logo's mandarin); everything else derives from them as in Mixtap3's Theme.qml.
+ */
+
+@define-color overlay mix(@fg, @accent, 0.7);
+@define-color surface alpha(@overlay, 0.06);
+@define-color surface_faint alpha(@overlay, 0.02);
+@define-color line alpha(@fg, 0.10);
+@define-color muted mix(@bg, @fg, 0.58);
+@define-color strong mix(@fg, #ffffff, 0.45);
+@define-color accent_text mix(@accent, #ffffff, 0.22);
+@define-color on_accent mix(@accent, #000000, 0.88);
+
+window.elcat {
+  background-color: @bg;
+  color: @fg;
+  font-family: "Geist", "Inter", "Cantarell", sans-serif;
+  font-size: 13px;
+}
+
+window.elcat.presentation { background-color: #000000; }
+
+/* The empty title bar: Adwaita gives it a height and a background. */
+window.elcat > .titlebar {
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Sidebar ("sidebar" itself is an Adwaita class with its own background) */
+.elcat-sidebar {
+  background: none;
+  border-right: 1px solid @line;
+  padding: 16px 0;
+}
+.app-title { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: @strong; }
+.app-subtitle { font-size: 10px; font-weight: 600; letter-spacing: 1px; color: @muted; }
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.9px; color: @muted; }
+
+button.nav-row {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+  box-shadow: none;
+  color: @muted;
+  font-weight: 400;
+}
+button.nav-row:hover { background-color: @surface; color: @fg; }
+button.nav-row.active {
+  background-color: @surface;
+  border-color: @line;
+  color: @strong;
+  font-weight: 600;
+}
+
+.status-pill {
+  min-height: 18px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background-color: alpha(@accent, 0.15);
+  color: @accent_text;
+  font-size: 10px;
+  font-weight: 700;
+}
+.status-pill.rec { background-color: alpha(@complementary, 0.15); color: @complementary; }
+
+/* Script library in the sidebar */
+list.library { background: none; }
+list.library > row {
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 1px 0;
+  border: 1px solid transparent;
+}
+list.library > row:hover { background-color: @surface; }
+list.library > row:selected {
+  background-color: alpha(@accent, 0.12);
+  border-color: alpha(@accent, 0.35);
+  color: @strong;
+}
+
+/* Page header */
+.content-header { border-bottom: 1px solid @line; padding: 16px 20px; }
+.page-title { font-size: 22px; font-weight: 700; color: @strong; }
+.title-dot { color: @accent; font-size: 14px; }
+.page-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.9px; color: @muted; }
+.page-subtitle, .status-line { font-size: 12px; color: @muted; }
+
+/* Cards and rows */
+.card {
+  border-radius: 12px;
+  border: 1px solid @line;
+  background-color: @surface_faint;
+  padding: 14px 16px;
+}
+.card-title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; color: @muted; }
+.row-title { font-size: 13px; font-weight: 500; color: mix(@fg, #ffffff, 0.3); }
+.row-hint { font-size: 11.5px; color: @muted; }
+.value { font-size: 12.5px; font-weight: 700; color: mix(@fg, #ffffff, 0.3); }
+.row-separator { min-height: 1px; background-color: alpha(@fg, 0.08); }
+button.reset { min-width: 24px; min-height: 24px; padding: 0; opacity: 0.55; }
+button.reset:disabled { opacity: 0; }
+
+/* Mixtap3 slider: 6 px track, accent fill, 5 x 24 vertical handle */
+scale.mixtap trough {
+  min-height: 6px;
+  border-radius: 3px;
+  background-color: alpha(@overlay, 0.10);
+  border: none;
+}
+scale.mixtap highlight { background-color: @accent; border-radius: 3px; border: none; margin: 0; min-width: 0; min-height: 6px; }
+scale.mixtap slider {
+  min-width: 5px;
+  min-height: 24px;
+  margin: -9px -2px;
+  border-radius: 3px;
+  background-color: @accent;
+  background-image: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+scale.mixtap:disabled highlight, scale.mixtap:disabled slider { background-color: @muted; }
+
+/* Switch: 40 x 22, white knob */
+switch.mixtap {
+  min-width: 40px;
+  border-radius: 11px;
+  padding: 3px;
+  border: none;
+  background-color: alpha(@fg, 0.18);
+  box-shadow: none;
+}
+switch.mixtap:checked { background-color: @accent; }
+switch.mixtap slider {
+  min-width: 16px;
+  min-height: 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  background-image: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+switch.mixtap image { color: transparent; }
+
+/* Segmented control */
+.segmented {
+  padding: 3px;
+  border-radius: 10px;
+  background-color: @surface;
+  border: 1px solid @line;
+}
+.segmented > button {
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: @muted;
+  font-size: 12px;
+  font-weight: 600;
+}
+.segmented > button:checked { background-color: alpha(@accent, 0.22); color: mix(@accent, #ffffff, 0.75); }
+
+/* Stepper: [-] value [+] */
+.stepper > button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid alpha(@fg, 0.12);
+  background: none;
+  box-shadow: none;
+}
+.stepper > .stepper-value {
+  min-width: 56px;
+  min-height: 32px;
+  border-radius: 8px;
+  background-color: @surface;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+dropdown.mixtap > button {
+  background-image: none;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid alpha(@fg, 0.12);
+  background-color: @surface;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* Pill buttons (ThemedButton) */
+button.pill {
+  background-image: none;
+  outline: none;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 12.5px;
+  box-shadow: none;
+}
+button.pill.outline { border: 1px solid @accent; background-color: @surface; color: @accent_text; }
+button.pill.outline:hover { background-color: alpha(@accent, 0.12); }
+button.pill.filled { border: none; background-color: @accent; color: @on_accent; }
+button.pill.filled:hover { background-color: mix(@accent, #ffffff, 0.12); }
+button.pill.filled:checked { background-color: @complementary; }
+button.pill.ghost { border: 1px solid alpha(@fg, 0.14); background: none; color: alpha(@fg, 0.8); font-weight: 600; }
+button.pill.ghost:hover { background-color: @surface; }
+button.pill.rec { border-color: @complementary; background-color: alpha(@complementary, 0.15); color: @complementary; }
+button.round { border-radius: 9999px; padding: 0; box-shadow: none; background-image: none; outline: none; }
+button.round.small { min-width: 40px; min-height: 40px; border: 1px solid alpha(@fg, 0.12); background: none; }
+button.round.big { min-width: 48px; min-height: 48px; border: none; background-color: @accent; color: @on_accent; }
+button.icon-flat {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  outline: none;
+  color: @muted;
+}
+button.icon-flat:hover { background-color: @surface; color: @fg; }
+
+/* Preview */
+.preview-card {
+  border-radius: 12px;
+  border: 1px solid @line;
+  background-color: mix(@bg, @accent, 0.07);
+}
+.chip {
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background-color: @surface;
+  border: 1px solid @line;
+  font-size: 11px;
+  color: alpha(@fg, 0.75);
+}
+.overlay-chip {
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 11px;
+  background-color: alpha(@bg, 0.7);
+  font-size: 11px;
+  font-weight: 600;
+}
+.overlay-chip.rec { background-color: alpha(@complementary, 0.2); color: @complementary; font-family: "Geist Mono", monospace; font-weight: 700; }
+.live-dot { color: #6fdc8c; }
+.placeholder { color: @muted; }
+
+/* Prompter */
+.editor-card { border-radius: 12px; border: 1px solid @line; }
+.progress trough { min-height: 6px; border-radius: 3px; background-color: alpha(@overlay, 0.10); }
+.progress progress { min-height: 6px; border-radius: 3px; background-color: @accent; }
+.mono { font-family: "Geist Mono", monospace; font-size: 11px; color: @muted; }
+
+scrolledwindow.settings > viewport { background: none; }

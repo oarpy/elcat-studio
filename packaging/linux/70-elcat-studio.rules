@@ -1,0 +1,10 @@
+# Elcat Studio: give the logged-in user access to Elgato devices.
+#
+# Video nodes are usually accessible already; HID nodes are not, and the
+# original Facecam and the Prompter use HID.
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0fd9", TAG+="uaccess"
+
+# Elgato Prompter and Prompter XL enumerate under DisplayLink's vendor ID.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="17e9", ATTRS{idProduct}=="ff1a", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="17e9", ATTRS{idProduct}=="ff20", TAG+="uaccess"

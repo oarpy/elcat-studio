@@ -1,0 +1,23 @@
+[package]
+name = "elcat-studio"
+description = "Camera preview and controls for Elgato devices on Linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# gstreamer 0.25 needs Rust 1.92.
+rust-version = "1.92"
+
+[dependencies]
+elgato-devices.workspace = true
+clap.workspace = true
+gtk4.workspace = true
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+gstreamer-video = "0.25"
+async-channel = "2"
+serde_json.workspace = true
+prompter-host = { path = "../prompter-host" }
+webkit6.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

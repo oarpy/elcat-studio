@@ -1,0 +1,17 @@
+[package]
+name = "elgato-devices"
+description = "Linux access to Elgato video devices: discovery, UVC controls and extension units"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,54 @@
+# Elcat Studio, built from the Git repository.
+#
+#   cd packaging/arch && makepkg -si
+#
+# The repository is private: makepkg clones it with your Git credentials.
+# Use the git+ssh:// source below instead if you authenticate with SSH.
+
+pkgname=elcat-studio-git
+pkgver=r0
+pkgrel=1
+pkgdesc="Preview, adjust and record Elgato cameras on Linux (unofficial)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/oarpy/elcat-studio"
+license=('MIT OR Apache-2.0')
+depends=('gtk4' 'gstreamer' 'gst-plugins-base' 'gst-plugins-good' 'webkitgtk-6.0' 'glib2' 'gcc-libs')
+makedepends=('cargo' 'git')
+optdepends=(
+  'gst-plugins-ugly: x264 software H.264 encoder for recording'
+  'gst-plugins-bad: VA-API and OpenH264 encoders for recording'
+)
+provides=('elcat-studio')
+conflicts=('elcat-studio')
+source=("elcat-studio::git+https://github.com/oarpy/elcat-studio.git#branch=trunk")
+# source=("elcat-studio::git+ssh://git@github.com/oarpy/elcat-studio.git#branch=trunk")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd elcat-studio
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  cd elcat-studio
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd elcat-studio
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd elcat-studio
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo test --frozen --release
+}
+
+package() {
+  cd elcat-studio
+  make install DESTDIR="$pkgdir" PREFIX=/usr NO_BUILD=1
+  install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
